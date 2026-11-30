@@ -1,0 +1,63 @@
+# Copia este archivo como config.toml y llena tus datos.
+# config.toml NO se sube a git (está en .gitignore) porque lleva contraseñas.
+
+[router]
+url = "http://192.168.8.1/"
+usuario = "admin"
+contrasena = "LA_CONTRASEÑA_DE_192.168.8.1"
+
+[telegram]
+# 1) En Telegram habla con @BotFather -> /newbot -> copia el token.
+# 2) Escríbele cualquier cosa a tu bot y abre
+#    https://api.telegram.org/bot<TOKEN>/getUpdates  -> busca "chat":{"id": ...}
+activo = true
+token = ""
+chat_id = ""          # solo este chat puede dar órdenes al bot
+
+[sms]
+revisar_cada_seg = 15
+# Números que pueden mandar comandos por SMS (estado, saldo, reiniciar...)
+numeros_autorizados = ["+5255XXXXXXXX"]
+# Si pones un PIN, el SMS debe empezar con él:  "4821 reiniciar"
+pin_comandos = ""
+# Reenviar por SMS cada mensaje recibido a estos números (además de Telegram)
+reenviar_a_numeros = []
+# Código USSD para el comando "saldo" (Telcel: *133#, revisa el de tu compañía)
+ussd_saldo = "*133#"
+# true = borra del router cada SMS ya procesado (evita que se llene la memoria)
+borrar_tras_procesar = false
+
+[sensores]
+# Cada cuánto guardar señal/datos en datos/sensores.csv
+cada_seg = 300
+alerta_sin_internet = true
+# Avisar si la señal (RSRP) baja de este valor. -110 ya es muy débil.
+alerta_rsrp_min = -112
+# Avisar si el consumo total supera estos MB (0 = no avisar)
+alerta_datos_mb = 0
+
+[alertas]
+# Por dónde mandar alertas: "telegram", "sms" o ambos
+canales = ["telegram"]
+numeros_sms = []      # destinatarios si usas "sms"
+no_repetir_min = 60   # no repetir la misma alerta antes de X minutos
+
+[api]
+# API local para que otros aparatos (ESP32, scripts, Atajos de Mac/iPhone)
+# manden SMS, alertas o lecturas de sensores.
+activo = true
+# "127.0.0.1" = solo esta Mac. "0.0.0.0" = cualquier aparato de tu red Wi-Fi.
+host = "127.0.0.1"
+puerto = 8765
+token = "cambia-esto-por-un-texto-largo-y-secreto"
+
+# Límites para sensores externos (opcional). El nombre debe coincidir con
+# el campo "sensor" que manda el aparato.
+[sensores_externos.temperatura_cuarto]
+min = 10
+max = 32
+unidad = "°C"
+
+[sensores_externos.puerta_entrada]
+max = 0       # 1 = abierta -> alerta
+unidad = ""

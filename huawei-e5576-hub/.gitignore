@@ -1,0 +1,5 @@
+config.toml
+datos/
+venv/
+__pycache__/
+*.log
